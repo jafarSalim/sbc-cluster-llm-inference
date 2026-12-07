@@ -1,0 +1,171 @@
+{
+ "host_bw_gbs": 12.779619571039612,
+ "dilation": 10.0,
+ "model": "smollm2-135m",
+ "dtype": "q8",
+ "n_new": 16,
+ "prompt": 8,
+ "runs": [
+  {
+   "plan": "single board: rpi4",
+   "stages": "rpi4[0:30]",
+   "seqs": 1,
+   "predicted_tps": 18.713564689549447,
+   "measured_tps": 18.68587799886307,
+   "error_pct": -0.14794984892343432,
+   "tokens_exact": true,
+   "host_limited_calls": 0,
+   "calls": 18,
+   "stage_ms_pred": [
+    53.437173333333334
+   ]
+  },
+  {
+   "plan": "equal layers, all boards",
+   "stages": "rpi4[0:8] \u2192 rpi3b[8:15] \u2192 opi0-a[15:22] \u2192 opi0-b[22:30]",
+   "seqs": 1,
+   "predicted_tps": 5.571903088244268,
+   "measured_tps": 5.561770204867512,
+   "error_pct": -0.18185677705223613,
+   "tokens_exact": true,
+   "host_limited_calls": 0,
+   "calls": 72,
+   "stage_ms_pred": [
+    11.572053333333333,
+    20.703058461538465,
+    44.38996,
+    100.81312
+   ]
+  },
+  {
+   "plan": "by free memory (llama.cpp-style default)",
+   "stages": "rpi4[0:16] \u2192 rpi3b[16:23] \u2192 opi0-a[23:27] \u2192 opi0-b[27:30]",
+   "seqs": 1,
+   "predicted_tps": 7.124044208322018,
+   "measured_tps": 7.107809599554777,
+   "error_pct": -0.22788472800711057,
+   "tokens_exact": true,
+   "host_limited_calls": 0,
+   "calls": 72,
+   "stage_ms_pred": [
+    22.744106666666667,
+    20.703058461538465,
+    25.53712,
+    69.39172
+   ]
+  },
+  {
+   "plan": "by memory bandwidth",
+   "stages": "rpi4[0:16] \u2192 rpi3b[16:23] \u2192 opi0-a[23:27] \u2192 opi0-b[27:30]",
+   "seqs": 1,
+   "predicted_tps": 7.124044208322018,
+   "measured_tps": 7.104909668071819,
+   "error_pct": -0.26859098133958925,
+   "tokens_exact": true,
+   "host_limited_calls": 0,
+   "calls": 72,
+   "stage_ms_pred": [
+    22.744106666666667,
+    20.703058461538465,
+    25.53712,
+    69.39172
+   ]
+  },
+  {
+   "plan": "optimal (latency)",
+   "stages": "rpi4[0:30]",
+   "seqs": 1,
+   "predicted_tps": 18.713564689549447,
+   "measured_tps": 18.688789220723404,
+   "error_pct": -0.13239310220718448,
+   "tokens_exact": true,
+   "host_limited_calls": 0,
+   "calls": 18,
+   "stage_ms_pred": [
+    53.437173333333334
+   ]
+  },
+  {
+   "plan": "single board: rpi4",
+   "stages": "rpi4[0:30]",
+   "seqs": 4,
+   "predicted_tps": 18.713564689549447,
+   "measured_tps": 18.695474782754264,
+   "error_pct": -0.09666734849980152,
+   "tokens_exact": true,
+   "host_limited_calls": 0,
+   "calls": 66,
+   "stage_ms_pred": [
+    53.437173333333334
+   ]
+  },
+  {
+   "plan": "equal layers, all boards",
+   "stages": "rpi4[0:8] \u2192 rpi3b[8:15] \u2192 opi0-a[15:22] \u2192 opi0-b[22:30]",
+   "seqs": 4,
+   "predicted_tps": 9.919343831437814,
+   "measured_tps": 9.876146524331432,
+   "error_pct": -0.43548553049925776,
+   "tokens_exact": true,
+   "host_limited_calls": 2,
+   "calls": 264,
+   "stage_ms_pred": [
+    11.572053333333333,
+    20.703058461538465,
+    44.38996,
+    100.81312
+   ]
+  },
+  {
+   "plan": "by free memory (llama.cpp-style default)",
+   "stages": "rpi4[0:16] \u2192 rpi3b[16:23] \u2192 opi0-a[23:27] \u2192 opi0-b[27:30]",
+   "seqs": 4,
+   "predicted_tps": 14.410941247745408,
+   "measured_tps": 14.322055591987514,
+   "error_pct": -0.6167928536368161,
+   "tokens_exact": true,
+   "host_limited_calls": 0,
+   "calls": 264,
+   "stage_ms_pred": [
+    22.744106666666667,
+    20.703058461538465,
+    25.53712,
+    69.39172
+   ]
+  },
+  {
+   "plan": "by memory bandwidth",
+   "stages": "rpi4[0:16] \u2192 rpi3b[16:23] \u2192 opi0-a[23:27] \u2192 opi0-b[27:30]",
+   "seqs": 4,
+   "predicted_tps": 14.410941247745408,
+   "measured_tps": 14.322808544257555,
+   "error_pct": -0.6115679883272107,
+   "tokens_exact": true,
+   "host_limited_calls": 0,
+   "calls": 264,
+   "stage_ms_pred": [
+    22.744106666666667,
+    20.703058461538465,
+    25.53712,
+    69.39172
+   ]
+  },
+  {
+   "plan": "optimal (throughput), micro-batch 1",
+   "stages": "rpi4[0:20] \u2192 opi0-a[20:24] \u2192 opi0-b[24:28] \u2192 rpi3b[28:30]",
+   "seqs": 4,
+   "predicted_tps": 34.08096126347456,
+   "measured_tps": 33.36367738846838,
+   "error_pct": -2.104646842150293,
+   "tokens_exact": true,
+   "host_limited_calls": 0,
+   "calls": 264,
+   "stage_ms_pred": [
+    28.330133333333333,
+    25.53712,
+    25.53712,
+    29.341895384615384
+   ]
+  }
+ ]
+}

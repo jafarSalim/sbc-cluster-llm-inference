@@ -1,0 +1,46 @@
+{
+ "link_latency_ms": 0.35,
+ "switch_mbps": 1000,
+ "nodes": [
+  {
+   "name": "rpi4",
+   "host": "127.0.0.1",
+   "port": 0,
+   "ram_mb": 2048,
+   "reserved_mb": 260,
+   "mem_bw_gbs": 2.7,
+   "gflops": 9.0,
+   "nic_mbps": 1000
+  },
+  {
+   "name": "rpi3b",
+   "host": "127.0.0.1",
+   "port": 0,
+   "ram_mb": 1024,
+   "reserved_mb": 220,
+   "mem_bw_gbs": 1.3,
+   "gflops": 3.6,
+   "nic_mbps": 100
+  },
+  {
+   "name": "opi0-a",
+   "host": "127.0.0.1",
+   "port": 0,
+   "ram_mb": 512,
+   "reserved_mb": 130,
+   "mem_bw_gbs": 0.6,
+   "gflops": 2.0,
+   "nic_mbps": 100
+  },
+  {
+   "name": "opi0-b",
+   "host": "127.0.0.1",
+   "port": 0,
+   "ram_mb": 512,
+   "reserved_mb": 130,
+   "mem_bw_gbs": 0.6,
+   "gflops": 2.0,
+   "nic_mbps": 100
+  }
+ ]
+}

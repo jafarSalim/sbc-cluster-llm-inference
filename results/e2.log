@@ -1,0 +1,11 @@
+host weight-streaming bandwidth (fp32 matvec): 12.8 GB/s
+M=1 single board: rpi4                         rpi4[0:30]                                                   pred  18.71  meas  18.69 tok/s (-0.1 %)  exact=True  host-limited 0/18
+M=1 equal layers, all boards                   rpi4[0:8] → rpi3b[8:15] → opi0-a[15:22] → opi0-b[22:30]      pred   5.57  meas   5.56 tok/s (-0.2 %)  exact=True  host-limited 0/72
+M=1 by free memory (llama.cpp-style default)   rpi4[0:16] → rpi3b[16:23] → opi0-a[23:27] → opi0-b[27:30]    pred   7.12  meas   7.11 tok/s (-0.2 %)  exact=True  host-limited 0/72
+M=1 by memory bandwidth                        rpi4[0:16] → rpi3b[16:23] → opi0-a[23:27] → opi0-b[27:30]    pred   7.12  meas   7.10 tok/s (-0.3 %)  exact=True  host-limited 0/72
+M=1 optimal (latency)                          rpi4[0:30]                                                   pred  18.71  meas  18.69 tok/s (-0.1 %)  exact=True  host-limited 0/18
+M=4 single board: rpi4                         rpi4[0:30]                                                   pred  18.71  meas  18.70 tok/s (-0.1 %)  exact=True  host-limited 0/66
+M=4 equal layers, all boards                   rpi4[0:8] → rpi3b[8:15] → opi0-a[15:22] → opi0-b[22:30]      pred   9.92  meas   9.88 tok/s (-0.4 %)  exact=True  host-limited 2/264
+M=4 by free memory (llama.cpp-style default)   rpi4[0:16] → rpi3b[16:23] → opi0-a[23:27] → opi0-b[27:30]    pred  14.41  meas  14.32 tok/s (-0.6 %)  exact=True  host-limited 0/264
+M=4 by memory bandwidth                        rpi4[0:16] → rpi3b[16:23] → opi0-a[23:27] → opi0-b[27:30]    pred  14.41  meas  14.32 tok/s (-0.6 %)  exact=True  host-limited 0/264
+M=4 optimal (throughput), micro-batch 1        rpi4[0:20] → opi0-a[20:24] → opi0-b[24:28] → rpi3b[28:30]    pred  34.08  meas  33.36 tok/s (-2.1 %)  exact=True  host-limited 0/264

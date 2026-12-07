@@ -1,0 +1,17 @@
+smollm2-135m    q8  latency-opt  17.33 tok/s rpi4[0:30]                                              | thr-opt  40.26
+smollm2-135m    q4  latency-opt  29.23 tok/s rpi4[0:30]                                              | thr-opt  51.19
+smollm2-360m    q8  latency-opt   6.64 tok/s rpi4[0:32]                                              | thr-opt  15.90
+smollm2-360m    q4  latency-opt  11.39 tok/s rpi4[0:32]                                              | thr-opt  20.27
+qwen2.5-0.5b    q8  latency-opt   5.07 tok/s rpi4[0:24]                                              | thr-opt  12.02
+qwen2.5-0.5b    q4  latency-opt   8.69 tok/s rpi4[0:24]                                              | thr-opt  15.70
+tinyllama-1.1b  q8  latency-opt   2.43 tok/s rpi4[0:22]                                              | thr-opt   5.73
+tinyllama-1.1b  q4  latency-opt   4.16 tok/s rpi4[0:22]                                              | thr-opt   7.20
+llama3.2-1b     q8  latency-opt   2.03 tok/s rpi4[0:16]                                              | thr-opt   4.76
+llama3.2-1b     q4  latency-opt   3.54 tok/s rpi4[0:16]                                              | thr-opt   5.86
+qwen2.5-1.5b    q8  latency-opt   1.63 tok/s rpi4[0:28]                                              | thr-opt   3.90
+qwen2.5-1.5b    q4  latency-opt   2.83 tok/s rpi4[0:28]                                              | thr-opt   5.16
+qwen2.5-3b      q8  latency-opt   0.00 tok/s does not fit                                            | thr-opt   0.00
+qwen2.5-3b      q4  latency-opt   1.42 tok/s rpi4[0:36]                                              | thr-opt   2.52
+llama3.2-3b     q8  latency-opt   0.00 tok/s does not fit                                            | thr-opt   0.00
+llama3.2-3b     q4  latency-opt   1.19 tok/s rpi3b[0:3] → rpi4[3:28]                                 | thr-opt   2.41
+sanity: {'predicted_tps': 2.051303919389627, 'published_tps': 2.72, 'bytes_per_token_gb': 1.313058816, 'implied_bandwidth_gbs': 3.5715199795200006}

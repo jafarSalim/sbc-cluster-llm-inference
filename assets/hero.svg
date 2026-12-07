@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" width="1200" height="420" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace">
+  <defs>
+    <pattern id="pcb" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M0 24 H18 L24 18 V0 M48 30 H32 L28 34 V48" fill="none" stroke="#a3e635" stroke-opacity=".07" stroke-width="2"/>
+      <circle cx="24" cy="18" r="2.5" fill="#a3e635" fill-opacity=".12"/><circle cx="28" cy="34" r="2.5" fill="#a3e635" fill-opacity=".12"/>
+    </pattern>
+    <filter id="g"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <path id="loop" d="M560 302 V340 H1040 V302 M1040 198 V160 H560 V198"/>
+  </defs>
+  <rect width="1200" height="420" fill="#0b1f17"/>
+  <rect width="1200" height="420" fill="url(#pcb)"/>
+  <text x="52" y="70" font-size="14" fill="#a3e635" letter-spacing="3">$ python -m sbcllm plan --model llama3.2-3b</text>
+  <text x="52" y="122" font-size="38" font-weight="700" fill="#d8f5e5">An LLM on four</text>
+  <text x="52" y="168" font-size="38" font-weight="700" fill="#d8f5e5">little boards,</text>
+  <text x="52" y="214" font-size="38" font-weight="700" fill="#a3e635">planned exactly.</text>
+  <text x="52" y="254" font-size="14" fill="#7fb39a">Pipeline-parallel decoding over Ethernet,</text>
+  <text x="52" y="275" font-size="14" fill="#7fb39a">and a planner that picks the boards,</text>
+  <text x="52" y="296" font-size="14" fill="#7fb39a">the layers on each one, and when to</text>
+  <text x="52" y="317" font-size="14" fill="#7fb39a">stop adding boards.</text>
+  <!-- switch + cables -->
+  <rect x="785" y="372" width="160" height="30" rx="6" fill="#0f2a1f" stroke="#7fb39a"/>
+  <text x="865" y="392" text-anchor="middle" font-size="11.5" fill="#7fb39a">gigabit switch</text>
+  <path d="M640 302 V352 H865 V372" fill="none" stroke="#1c4434" stroke-width="3"/><path d="M790 302 V352 H865 V372" fill="none" stroke="#1c4434" stroke-width="3"/><path d="M940 302 V352 H865 V372" fill="none" stroke="#1c4434" stroke-width="3"/><path d="M1090 302 V352 H865 V372" fill="none" stroke="#1c4434" stroke-width="3"/>
+  <!-- activations flowing between the two active boards -->
+  <path d="M706 250 H724" stroke="#22d3ee" stroke-width="3" stroke-dasharray="6 6" filter="url(#g)"><animate attributeName="stroke-dashoffset" values="24;0" dur="0.6s" repeatCount="indefinite"/></path>
+  <g filter="url(#g)">
+    <rect width="12" height="12" rx="3" fill="#22d3ee"><animateMotion dur="3s" repeatCount="indefinite" path="M640 198 V160 H790 V198"/></rect>
+    <rect width="12" height="12" rx="3" fill="#a78bfa"><animateMotion dur="3s" begin="-1.5s" repeatCount="indefinite" path="M790 302 V340 H640 V302"/></rect>
+  </g>
+  <g transform="translate(640 250)">
+    <rect x="-66" y="-52" width="132" height="104" rx="10" fill="#0f2a1f" stroke="#f472b6" stroke-width="2"/>
+    <rect x="-50" y="-36" width="40" height="40" rx="4" fill="#f472b6" fill-opacity=".85"/>
+    <g fill="#d8f5e5" fill-opacity=".35"><rect x="-56" y="-48" width="4" height="6"/><rect x="-48" y="-48" width="4" height="6"/><rect x="-40" y="-48" width="4" height="6"/><rect x="-32" y="-48" width="4" height="6"/><rect x="-24" y="-48" width="4" height="6"/><rect x="-16" y="-48" width="4" height="6"/><rect x="-8" y="-48" width="4" height="6"/><rect x="0" y="-48" width="4" height="6"/><rect x="8" y="-48" width="4" height="6"/><rect x="16" y="-48" width="4" height="6"/><rect x="24" y="-48" width="4" height="6"/><rect x="32" y="-48" width="4" height="6"/><rect x="40" y="-48" width="4" height="6"/><rect x="48" y="-48" width="4" height="6"/></g>
+    <rect x="0" y="-30" width="52" height="10" rx="2" fill="#1c4434"/><rect x="0" y="-14" width="52" height="10" rx="2" fill="#1c4434"/>
+    <rect x="0" y="-30" width="0" height="10" rx="2" fill="#f472b6"><animate attributeName="width" values="0;52;0" dur="2.4s" begin="0.0s" repeatCount="indefinite"/></rect>
+    <text y="24" text-anchor="middle" font-size="12" fill="#d8f5e5" font-weight="700">Raspberry Pi 3B</text>
+    <text y="40" text-anchor="middle" font-size="10.5" fill="#f472b6">rpi3b · L0–2</text>
+  </g><g transform="translate(790 250)">
+    <rect x="-66" y="-52" width="132" height="104" rx="10" fill="#0f2a1f" stroke="#e11d48" stroke-width="2"/>
+    <rect x="-50" y="-36" width="40" height="40" rx="4" fill="#e11d48" fill-opacity=".85"/>
+    <g fill="#d8f5e5" fill-opacity=".35"><rect x="-56" y="-48" width="4" height="6"/><rect x="-48" y="-48" width="4" height="6"/><rect x="-40" y="-48" width="4" height="6"/><rect x="-32" y="-48" width="4" height="6"/><rect x="-24" y="-48" width="4" height="6"/><rect x="-16" y="-48" width="4" height="6"/><rect x="-8" y="-48" width="4" height="6"/><rect x="0" y="-48" width="4" height="6"/><rect x="8" y="-48" width="4" height="6"/><rect x="16" y="-48" width="4" height="6"/><rect x="24" y="-48" width="4" height="6"/><rect x="32" y="-48" width="4" height="6"/><rect x="40" y="-48" width="4" height="6"/><rect x="48" y="-48" width="4" height="6"/></g>
+    <rect x="0" y="-30" width="52" height="10" rx="2" fill="#1c4434"/><rect x="0" y="-14" width="52" height="10" rx="2" fill="#1c4434"/>
+    <rect x="0" y="-30" width="0" height="10" rx="2" fill="#e11d48"><animate attributeName="width" values="0;52;0" dur="2.4s" begin="0.6s" repeatCount="indefinite"/></rect>
+    <text y="24" text-anchor="middle" font-size="12" fill="#d8f5e5" font-weight="700">Raspberry Pi 4</text>
+    <text y="40" text-anchor="middle" font-size="10.5" fill="#e11d48">rpi4 · L3–27</text>
+  </g><g transform="translate(940 250)">
+    <rect x="-66" y="-52" width="132" height="104" rx="10" fill="#0f2a1f" stroke="#fb923c" stroke-width="2"/>
+    <rect x="-50" y="-36" width="40" height="40" rx="4" fill="#fb923c" fill-opacity=".85"/>
+    <g fill="#d8f5e5" fill-opacity=".35"><rect x="-56" y="-48" width="4" height="6"/><rect x="-48" y="-48" width="4" height="6"/><rect x="-40" y="-48" width="4" height="6"/><rect x="-32" y="-48" width="4" height="6"/><rect x="-24" y="-48" width="4" height="6"/><rect x="-16" y="-48" width="4" height="6"/><rect x="-8" y="-48" width="4" height="6"/><rect x="0" y="-48" width="4" height="6"/><rect x="8" y="-48" width="4" height="6"/><rect x="16" y="-48" width="4" height="6"/><rect x="24" y="-48" width="4" height="6"/><rect x="32" y="-48" width="4" height="6"/><rect x="40" y="-48" width="4" height="6"/><rect x="48" y="-48" width="4" height="6"/></g>
+    <rect x="0" y="-30" width="52" height="10" rx="2" fill="#1c4434"/><rect x="0" y="-14" width="52" height="10" rx="2" fill="#1c4434"/>
+    <rect x="0" y="-30" width="0" height="10" rx="2" fill="#fb923c"><animate attributeName="width" values="0;52;0" dur="2.4s" begin="1.2s" repeatCount="indefinite"/></rect>
+    <text y="24" text-anchor="middle" font-size="12" fill="#d8f5e5" font-weight="700">Orange Pi Zero</text>
+    <text y="40" text-anchor="middle" font-size="10.5" fill="#fb923c">opi0-a · standby</text>
+  </g><g transform="translate(1090 250)">
+    <rect x="-66" y="-52" width="132" height="104" rx="10" fill="#0f2a1f" stroke="#facc15" stroke-width="2"/>
+    <rect x="-50" y="-36" width="40" height="40" rx="4" fill="#facc15" fill-opacity=".85"/>
+    <g fill="#d8f5e5" fill-opacity=".35"><rect x="-56" y="-48" width="4" height="6"/><rect x="-48" y="-48" width="4" height="6"/><rect x="-40" y="-48" width="4" height="6"/><rect x="-32" y="-48" width="4" height="6"/><rect x="-24" y="-48" width="4" height="6"/><rect x="-16" y="-48" width="4" height="6"/><rect x="-8" y="-48" width="4" height="6"/><rect x="0" y="-48" width="4" height="6"/><rect x="8" y="-48" width="4" height="6"/><rect x="16" y="-48" width="4" height="6"/><rect x="24" y="-48" width="4" height="6"/><rect x="32" y="-48" width="4" height="6"/><rect x="40" y="-48" width="4" height="6"/><rect x="48" y="-48" width="4" height="6"/></g>
+    <rect x="0" y="-30" width="52" height="10" rx="2" fill="#1c4434"/><rect x="0" y="-14" width="52" height="10" rx="2" fill="#1c4434"/>
+    <rect x="0" y="-30" width="0" height="10" rx="2" fill="#facc15"><animate attributeName="width" values="0;52;0" dur="2.4s" begin="1.7999999999999998s" repeatCount="indefinite"/></rect>
+    <text y="24" text-anchor="middle" font-size="12" fill="#d8f5e5" font-weight="700">Orange Pi Zero</text>
+    <text y="40" text-anchor="middle" font-size="10.5" fill="#facc15">opi0-b · standby</text>
+  </g>
+  <g font-size="11.5" transform="translate(52 356)">
+    <rect width="168" height="26" rx="13" fill="#a3e635" fill-opacity=".14" stroke="#a3e635" stroke-opacity=".5"/><text x="84" y="17" text-anchor="middle" fill="#a3e635">exact planner &lt;1 s</text>
+    <rect x="178" width="220" height="26" rx="13" fill="#22d3ee" fill-opacity=".12" stroke="#22d3ee" stroke-opacity=".5"/><text x="288" y="17" text-anchor="middle" fill="#22d3ee">runtime within 2.2 % of model</text>
+  </g>
+</svg>
